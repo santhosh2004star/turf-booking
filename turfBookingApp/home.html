@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TURF Booking - Home</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.video-bg { position: fixed; right:0; bottom:0; min-width:100%; min-height:100%; object-fit:cover; z-index:-1; }
+.overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); z-index:0; }
+.content-box { position:relative; z-index:1; text-align:center; margin-top:15%; color:white; background: rgba(0,0,0,0.6); padding:30px; border-radius:10px; width:70%; margin-left:auto; margin-right:auto; }
+a { color:#00ffcc; text-decoration:none; }
+</style>
+</head>
+<body onload="checkLogin()">
+
+<video autoplay muted loop class="video-bg">
+  <source src="turf.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div class="content-box">
+  <h1>Welcome to TURF Booking 🏟️</h1>
+  <p>Book your favorite sports ground in Chennai easily and quickly.</p>
+  <a href="index.html">Make a Booking</a> |
+  <a href="about.html">About Us</a> |
+  <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<script>
+function checkLogin(){ if(localStorage.getItem("loggedIn")!=="true"){ alert("Login first!"); window.location.href="login.html"; } }
+function logout(){ localStorage.removeItem("loggedIn"); alert("Logged out"); window.location.href="login.html"; }
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Bookings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f9; }
+    h2 { text-align: center; margin-bottom: 20px; }
+    .booking-card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .map { height: 200px; margin-top: 10px; border-radius: 10px; overflow: hidden; }
+    .logout-btn, .back-btn, .delete-btn {
+      display: inline-block;
+      margin: 5px 5px 0 0;
+      padding: 8px 12px;
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .logout-btn:hover, .delete-btn:hover { background: #cc0000; }
+    .back-btn { background: #28a745; }
+    .back-btn:hover { background: #218838; }
+  </style>
+</head>
+<body>
+  <h2>📋 All Bookings</h2>
+  <div id="bookingsList"></div>
+  <button class="back-btn" onclick="goBack()">⬅️ Back to Booking Page</button>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    const areaCoordinates = {
+      "Adyar": [13.0108, 80.2621],
+      "Anna Nagar": [13.0878, 80.2000],
+      "T. Nagar": [13.0629, 80.2370],
+      "Velachery": [12.9916, 80.2252],
+      "Vadapalani": [13.0606, 80.2102],
+      "Mylapore": [13.0350, 80.2700],
+      "Egmore": [13.0827, 80.2710],
+      "Nungambakkam": [13.0567, 80.2390],
+      "Perambur": [13.1196, 80.2190],
+      "Chromepet": [12.9500, 80.1400],
+      "Besant Nagar": [13.0100, 80.2650],
+      "Kilpauk": [13.0850, 80.2200],
+      "Guindy": [13.0150, 80.2250],
+      "Shenoy Nagar": [13.0770, 80.2200],
+      "Porur": [13.0320, 80.1700]
+    };
+
+    const container = document.getElementById("bookingsList");
+    let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    function renderBookings() {
+      container.innerHTML = "";
+      if(bookings.length === 0){
+        container.innerHTML = "<p>No bookings found.</p>";
+        return;
+      }
+
+      bookings.forEach((b,index)=>{
+        let div = document.createElement("div");
+        div.className = "booking-card";
+
+        let sportsDetails = b.sports.map(s => `${s.name} (${s.sets} people)`).join(", ");
+
+        div.innerHTML = `
+          <p><b>Name:</b> ${b.name}</p>
+          <p><b>Area:</b> ${b.area}</p>
+          <p><b>Date:</b> ${b.date}</p>
+          <p><b>Time:</b> ${b.time}</p>
+          <p><b>Sports:</b> ${sportsDetails}</p>
+          <p><b>Total Price:</b> ₹${b.price}</p>
+          <p><b>Contact:</b> ${b.contact}</p>
+          <div id="map${index}" class="map"></div>
+          <button class="delete-btn" onclick="deleteBooking(${index})">🗑️ Delete Booking</button>
+        `;
+        container.appendChild(div);
+
+        // Map
+        if(areaCoordinates[b.area]){
+          let coords = areaCoordinates[b.area];
+          let map = L.map(`map${index}`).setView(coords, 14);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+          }).addTo(map);
+          L.marker(coords).addTo(map).bindPopup(b.area + " Turf").openPopup();
+        }
+      });
+    }
+
+    function deleteBooking(index){
+      if(confirm("Are you sure you want to delete this booking?")){
+        bookings.splice(index,1);
+        localStorage.setItem("bookings", JSON.stringify(bookings));
+        renderBookings();
+      }
+    }
+
+    function goBack(){
+      window.location.href = "index.html";
+    }
+
+    function logout(){
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+
+    renderBookings();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+- [x] Remove hardcoded time options from index.html
+- [x] Add dynamic time option population in script.js
+- [x] Test the booking form

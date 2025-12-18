@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TURF Booking - Sign Up</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.video-bg { position: fixed; right:0; bottom:0; min-width:100%; min-height:100%; object-fit:cover; z-index:-1; }
+.overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); z-index:0; }
+.signup-container { position: relative; z-index:1; display:flex; justify-content:center; align-items:center; height:100vh; }
+.signup-box { background: rgba(255,255,255,0.9); padding:30px; border-radius:10px; width:300px; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.3); }
+.signup-box input { width:100%; padding:10px; margin:8px 0; border-radius:5px; border:1px solid #ccc; }
+.signup-box button { width:100%; padding:10px; background:#007bff; border:none; color:white; border-radius:5px; cursor:pointer; }
+.signup-box button:hover { background:#0056b3; }
+</style>
+</head>
+<body>
+<video autoplay muted loop class="video-bg">
+  <source src="turf.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div class="signup-container">
+  <div class="signup-box">
+    <h2>Sign Up</h2>
+    <form onsubmit="handleSignup(event)">
+      <input type="text" id="signupUser" placeholder="Username" required>
+      <input type="password" id="signupPass" placeholder="Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+</div>
+
+<script>
+function handleSignup(event){
+  event.preventDefault();
+  let username=document.getElementById("signupUser").value;
+  let password=document.getElementById("signupPass").value;
+  let users=JSON.parse(localStorage.getItem("users"))||[];
+  if(users.some(u=>u.username===username)){
+    alert("❌ Username exists!"); 
+    return;
+  }
+  users.push({username,password});
+  localStorage.setItem("users",JSON.stringify(users));
+  alert("✅ Signup successful! Please login.");
+  window.location.href="login.html";
+}
+</script>
+</body>
+</html>
